@@ -15,7 +15,10 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
     <style>
         /* ===== CSS Reset & Base Styles ===== */
@@ -26,14 +29,20 @@
         }
         
         :root {
-            --maroon: #C41E3A;
-            --gold: #D4AF37;
+            /* Elegant Professional Theme Colors */
+            --primary-black: #0A0A0A;
+            --charcoal: #1A1A1A;
+            --dark-gray: #2A2A2A;
+            --rich-gold: #D4AF37;
+            --gold: #F4D03F;
+            --light-gold: #FFE87C;
+            --maroon: #8B1538;
+            --deep-maroon: #6B0F2A;
             --ivory: #FFF8E7;
-            --peacock: #00A896;
-            --purple: #6B46C1;
-            --dark-bg: #1a0a0a;
             --text-light: #ffffff;
-            --text-dark: #2c1810;
+            --text-gray: #CCCCCC;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(212, 175, 55, 0.2);
         }
         
         html {
@@ -42,7 +51,11 @@
         
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #2d0f0f 50%, #1a0a0a 100%);
+            background: var(--primary-black);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 21, 56, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.02) 0%, transparent 50%);
             color: var(--text-light);
             line-height: 1.6;
             overflow-x: hidden;
@@ -70,20 +83,28 @@
         }
         
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--gold);
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            height: 50px;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.3));
             transition: all 0.3s ease;
         }
         
         .logo:hover {
-            color: #f5d76e;
-            text-shadow: 0 2px 20px rgba(212, 175, 55, 0.5);
             transform: scale(1.05);
+        }
+        
+        .logo:hover img {
+            filter: drop-shadow(0 2px 20px rgba(212, 175, 55, 0.5));
         }
         
         .nav-links {
@@ -225,6 +246,11 @@
             background: rgba(212, 175, 55, 0.1);
             border-radius: 50%;
             flex-shrink: 0;
+            color: var(--gold);
+        }
+        
+        .contact-icon i {
+            display: block;
         }
         
         .contact-details h3 {
@@ -335,12 +361,18 @@
             transition: all 0.3s ease;
             text-decoration: none;
             animation: pulse 2s infinite;
+            color: white;
+        }
+        
+        .whatsapp-float i {
+            font-size: 2rem;
         }
         
         .whatsapp-float:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
             animation: none;
+            color: white;
         }
         
         @keyframes pulse {
@@ -390,7 +422,12 @@
             }
             
             .logo {
-                font-size: 1.5rem;
+                height: 40px;
+            }
+            
+            .logo img {
+                height: 40px;
+                max-width: 150px;
             }
             
             .nav-links {
@@ -455,7 +492,9 @@
     <!-- ===== Header ===== -->
     <header>
         <nav>
-            <a href="index.html" class="logo">Gvoice Sounds</a>
+            <a href="index.html" class="logo">
+                <img src="logos/GVOICE LOGO GOLDEN PNG.png" alt="Gvoice Sounds - Premium DJ Services" />
+            </a>
             <ul class="nav-links" role="menubar">
                 <li role="none"><a href="index.html" aria-label="Navigate to home page">Home</a></li>
                 <li role="none"><a href="about.html" aria-label="Navigate to about page">About</a></li>
@@ -478,28 +517,28 @@
             <div class="contact-content">
                 <div class="contact-info">
                     <div class="contact-item">
-                        <div class="contact-icon">📱</div>
+                        <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
                         <div class="contact-details">
                             <h3>WhatsApp</h3>
                             <a href="https://wa.me/917276773494?text=Hello%2C%20inquiring%20about%20wedding%20DJ%20services" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">Click to chat on WhatsApp</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">📞</div>
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
                         <div class="contact-details">
                             <h3>Call Us</h3>
                             <a href="tel:+917276773494" aria-label="Call us">+91 72767 73494</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">✉️</div>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div class="contact-details">
                             <h3>Email</h3>
                             <a href="mailto:info@gvoicesounds.com" aria-label="Send us an email">info@gvoicesounds.com</a>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">📍</div>
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="contact-details">
                             <h3>Location</h3>
                             <p style="color: rgba(255, 255, 255, 0.9); margin: 0;">Dharangaon, Maharashtra, India</p>
@@ -551,7 +590,7 @@
        target="_blank" 
        rel="noopener noreferrer"
        aria-label="Chat with us on WhatsApp">
-        💬
+        <i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- ===== Footer ===== -->

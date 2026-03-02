@@ -15,7 +15,10 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
     <style>
         /* ===== CSS Reset & Base Styles ===== */
@@ -26,14 +29,23 @@
         }
         
         :root {
-            --maroon: #C41E3A;
-            --gold: #D4AF37;
-            --ivory: #FFF8E7;
-            --peacock: #00A896;
-            --purple: #6B46C1;
-            --dark-bg: #1a0a0a;
+            /* Indian Wedding Pastel Theme Colors */
+            --soft-pink: #FFE5E5;
+            --peach: #FFD9B3;
+            --cream: #FFF8F0;
+            --rose-gold: #E8B4B8;
+            --dusty-rose: #D4A5A5;
+            --warm-peach: #FFC8A3;
+            --gold-accent: #D4AF37;
+            --light-gold: #F4D03F;
+            --deep-pink: #C97A7A;
+            --text-dark: #4A4A4A;
             --text-light: #ffffff;
-            --text-dark: #2c1810;
+            --text-gray: #8B7D7D;
+            --glass-bg: rgba(255, 248, 240, 0.15);
+            --glass-border: rgba(232, 180, 184, 0.3);
+            --bg-gradient-start: #FFF8F0;
+            --bg-gradient-end: #FFE5E5;
         }
         
         html {
@@ -41,11 +53,15 @@
         }
         
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #2d0f0f 50%, #1a0a0a 100%);
-            color: var(--text-light);
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--peach) 50%, var(--soft-pink) 100%);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 200, 163, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(232, 180, 184, 0.15) 0%, transparent 50%);
+            color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
+            min-height: 100vh;
         }
         
         /* ===== Header & Navigation ===== */
@@ -53,12 +69,18 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(26, 10, 10, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--glass-border);
             padding: 1rem 2rem;
             z-index: 1000;
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+            box-shadow: 0 4px 30px rgba(232, 180, 184, 0.2);
             transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            background: rgba(255, 248, 240, 0.98);
+            box-shadow: 0 4px 40px rgba(232, 180, 184, 0.3);
         }
         
         nav {
@@ -70,20 +92,28 @@
         }
         
         .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--gold);
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            height: 50px;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 10px rgba(201, 122, 122, 0.3));
             transition: all 0.3s ease;
         }
         
         .logo:hover {
-            color: #f5d76e;
-            text-shadow: 0 2px 20px rgba(212, 175, 55, 0.5);
             transform: scale(1.05);
+        }
+        
+        .logo:hover img {
+            filter: drop-shadow(0 2px 20px rgba(201, 122, 122, 0.5));
         }
         
         .nav-links {
@@ -93,13 +123,14 @@
         }
         
         .nav-links a {
-            color: var(--text-light);
+            color: var(--text-dark);
             text-decoration: none;
             font-weight: 500;
             font-size: 1rem;
             transition: all 0.3s ease;
             position: relative;
             padding: 0.5rem 0;
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
         }
         
         .nav-links a::after {
@@ -109,12 +140,14 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--gold);
+            background: linear-gradient(90deg, var(--rose-gold), var(--dusty-rose));
+            box-shadow: 0 0 10px rgba(232, 180, 184, 0.4);
             transition: width 0.3s ease;
         }
         
         .nav-links a:hover {
-            color: var(--gold);
+            color: var(--deep-pink);
+            text-shadow: 0 0 10px rgba(201, 122, 122, 0.3);
         }
         
         .nav-links a:hover::after {
@@ -132,7 +165,8 @@
         .menu-toggle span {
             width: 25px;
             height: 3px;
-            background: var(--gold);
+            background: var(--deep-pink);
+            box-shadow: 0 0 5px rgba(201, 122, 122, 0.3);
             transition: all 0.3s ease;
         }
         
@@ -154,12 +188,12 @@
         
         /* Services Section */
         #services {
-            background: linear-gradient(180deg, rgba(45, 15, 15, 0.9) 0%, rgba(26, 10, 10, 0.95) 100%);
+            background: linear-gradient(180deg, var(--cream) 0%, var(--soft-pink) 100%);
             position: relative;
             overflow: hidden;
         }
         
-        /* Animated Sound Wave Background */
+        /* Mandala Pattern Background */
         #services::before {
             content: '';
             position: absolute;
@@ -168,9 +202,10 @@
             width: 100%;
             height: 100%;
             background-image: 
-                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(212, 175, 55, 0.03) 2px, rgba(212, 175, 55, 0.03) 4px),
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 168, 150, 0.02) 2px, rgba(0, 168, 150, 0.02) 4px);
-            background-size: 50px 50px;
+                radial-gradient(circle at 30% 40%, rgba(255, 200, 163, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(232, 180, 184, 0.15) 0%, transparent 50%),
+                repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 5deg, rgba(232, 180, 184, 0.05) 5deg 10deg);
+            background-size: 100px 100px;
             animation: waveMove 20s linear infinite;
             pointer-events: none;
             opacity: 0.3;
@@ -182,14 +217,17 @@
         }
         
         .services-heading {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
             font-size: 3rem;
-            color: var(--gold);
+            background: linear-gradient(135deg, var(--deep-pink) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 1rem;
             text-align: center;
             position: relative;
             padding-bottom: 2rem;
-            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            filter: drop-shadow(0 0 30px rgba(232, 180, 184, 0.3));
         }
         
         .services-heading::after {
@@ -200,9 +238,9 @@
             transform: translateX(-50%);
             width: 120px;
             height: 4px;
-            background: linear-gradient(90deg, transparent, var(--gold), var(--peacock), var(--gold), transparent);
+            background: linear-gradient(90deg, transparent, var(--deep-pink), var(--gold), var(--deep-pink), transparent);
             border-radius: 2px;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 20px rgba(201, 122, 122, 0.4);
         }
         
         .services-subtitle {
@@ -228,9 +266,12 @@
         }
         
         .category-title {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
             font-size: 2.2rem;
-            color: var(--gold);
+            background: linear-gradient(135deg, var(--deep-pink) 0%, var(--dusty-rose) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin: 0;
             position: relative;
             padding-left: 1rem;
@@ -253,7 +294,7 @@
         .category-divider {
             flex: 1;
             height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(201, 122, 122, 0.3), transparent);
             position: relative;
         }
         
@@ -267,7 +308,7 @@
             height: 8px;
             background: var(--gold);
             border-radius: 50%;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+            box-shadow: 0 0 10px rgba(201, 122, 122, 0.6);
         }
         
         .services-grid {
@@ -277,14 +318,14 @@
         }
         
         .service-card {
-            background: linear-gradient(135deg, rgba(26, 10, 10, 0.9) 0%, rgba(45, 15, 15, 0.8) 100%);
-            border: 2px solid rgba(212, 175, 55, 0.2);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
             border-radius: 20px;
             padding: 2.5rem;
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(15px);
+            backdrop-filter: blur(20px);
             opacity: 0;
             transform: translateY(40px);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
@@ -304,11 +345,9 @@
             width: 100%;
             height: 4px;
             background: linear-gradient(90deg, 
-                var(--gold) 0%, 
-                var(--peacock) 25%, 
-                var(--purple) 50%, 
-                var(--peacock) 75%, 
-                var(--gold) 100%);
+                var(--deep-pink) 0%, 
+                var(--gold) 50%, 
+                var(--light-gold) 100%);
             background-size: 200% 100%;
             animation: waveFlow 3s linear infinite;
             opacity: 0;
@@ -323,6 +362,7 @@
         .service-card:hover::before {
             opacity: 1;
             height: 6px;
+            box-shadow: 0 0 20px var(--rose-gold);
         }
         
         /* Animated Background Pattern */
@@ -333,7 +373,7 @@
             right: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(232, 180, 184, 0.05) 0%, transparent 70%);
             opacity: 0;
             transition: opacity 0.5s ease;
             pointer-events: none;
@@ -345,14 +385,17 @@
         
         .service-card:hover {
             transform: translateY(-15px) scale(1.02);
-            border-color: rgba(212, 175, 55, 0.6);
-            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.4), 0 0 80px rgba(212, 175, 55, 0.2);
+            border-color: var(--rose-gold);
+            box-shadow: 
+                0 20px 50px rgba(232, 180, 184, 0.4),
+                0 0 80px rgba(201, 122, 122, 0.3),
+                inset 0 0 30px rgba(232, 180, 184, 0.05);
         }
         
         .service-icon-wrapper {
             width: 80px;
             height: 80px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(0, 168, 150, 0.2) 100%);
+            background: linear-gradient(135deg, rgba(232, 180, 184, 0.2) 0%, rgba(201, 122, 122, 0.2) 100%);
             border-radius: 20px;
             display: flex;
             align-items: center;
@@ -360,32 +403,38 @@
             margin-bottom: 1.5rem;
             position: relative;
             transition: all 0.4s ease;
-            border: 2px solid rgba(212, 175, 55, 0.3);
+            border: 2px solid rgba(232, 180, 184, 0.3);
         }
         
         .service-card:hover .service-icon-wrapper {
-            transform: scale(1.1) rotate(5deg);
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.4) 0%, rgba(0, 168, 150, 0.4) 100%);
-            border-color: rgba(212, 175, 55, 0.6);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(232, 180, 184, 0.4) 0%, rgba(201, 122, 122, 0.4) 100%);
+            border-color: var(--rose-gold);
+            box-shadow: 0 10px 30px rgba(232, 180, 184, 0.4);
         }
         
         .service-icon {
             font-size: 2.5rem;
             display: block;
-            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            filter: drop-shadow(0 0 15px rgba(201, 122, 122, 0.5));
             transition: all 0.3s ease;
+            color: var(--deep-pink);
+        }
+        
+        .service-icon i {
+            display: block;
         }
         
         .service-card:hover .service-icon {
             transform: scale(1.2);
-            filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+            filter: drop-shadow(0 0 25px rgba(201, 122, 122, 0.6)) drop-shadow(0 0 40px rgba(201, 122, 122, 0.3));
+            color: var(--deep-pink);
         }
         
         .service-title {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
             font-size: 1.6rem;
-            color: var(--gold);
+            color: var(--deep-pink);
             margin-bottom: 1rem;
             font-weight: 600;
             line-height: 1.3;
@@ -400,7 +449,8 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: linear-gradient(90deg, var(--gold), var(--peacock));
+            background: linear-gradient(90deg, var(--rose-gold), var(--dusty-rose));
+            box-shadow: 0 0 10px var(--rose-gold);
             transition: width 0.4s ease;
         }
         
@@ -434,8 +484,9 @@
             position: absolute;
             bottom: 0;
             width: 4px;
-            background: linear-gradient(180deg, var(--gold), var(--peacock));
+            background: linear-gradient(180deg, var(--deep-pink), var(--gold));
             border-radius: 2px;
+            box-shadow: 0 0 5px var(--rose-gold);
             animation: wavePulse 1.5s ease-in-out infinite;
         }
         
@@ -472,12 +523,18 @@
             transition: all 0.3s ease;
             text-decoration: none;
             animation: pulse 2s infinite;
+            color: white;
+        }
+        
+        .whatsapp-float i {
+            font-size: 2rem;
         }
         
         .whatsapp-float:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
             animation: none;
+            color: white;
         }
         
         @keyframes pulse {
@@ -491,20 +548,27 @@
         
         /* Section Headings */
         h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--gold);
+            font-family: 'Playfair Display', 'Noto Sans Devanagari', serif;
+            margin-bottom: 1rem;
         }
         
         h1 {
             font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, var(--deep-pink) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(232, 180, 184, 0.3);
         }
         
         h2 {
             font-size: 2.5rem;
             margin-bottom: 2rem;
             text-align: center;
+            background: linear-gradient(135deg, var(--deep-pink) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
         
         /* ===== Footer ===== */
@@ -512,7 +576,7 @@
             background: var(--dark-bg);
             padding: 2rem;
             text-align: center;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-top: 1px solid rgba(201, 122, 122, 0.2);
         }
         
         footer p {
@@ -527,7 +591,12 @@
             }
             
             .logo {
-                font-size: 1.5rem;
+                height: 40px;
+            }
+            
+            .logo img {
+                height: 40px;
+                max-width: 150px;
             }
             
             .nav-links {
@@ -675,7 +744,9 @@
     <!-- ===== Header ===== -->
     <header>
         <nav>
-            <a href="index.html" class="logo">Gvoice Sounds</a>
+            <a href="index.html" class="logo">
+                <img src="logos/GVOICE LOGO GOLDEN PNG.png" alt="Gvoice Sounds - Premium DJ Services" />
+            </a>
             <ul class="nav-links" role="menubar">
                 <li role="none"><a href="index.html" aria-label="Navigate to home page">Home</a></li>
                 <li role="none"><a href="about.html" aria-label="Navigate to about page">About</a></li>
@@ -706,7 +777,7 @@
                 <div class="services-grid">
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🎵</span>
+                            <span class="service-icon"><i class="fas fa-music"></i></span>
                         </div>
                         <h3 class="service-title">Baarat</h3>
                         <p class="service-description">Grand procession music with powerful dhol beats, live band integration, and high-energy Bollywood tracks. Mobile sound system for the groom's majestic entrance with crowd engagement and festive atmosphere.</p>
@@ -724,7 +795,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">💃</span>
+                            <span class="service-icon"><i class="fas fa-drum"></i></span>
                         </div>
                         <h3 class="service-title">Sangeet</h3>
                         <p class="service-description">Dance-filled celebration night featuring Bollywood hits, EDM fusion, and traditional beats. Perfect for family performances, group dances, and creating unforgettable memories with premium sound and lighting.</p>
@@ -742,7 +813,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🌻</span>
+                            <span class="service-icon"><i class="fas fa-sun"></i></span>
                         </div>
                         <h3 class="service-title">Haldi</h3>
                         <p class="service-description">Vibrant, upbeat music for the turmeric ceremony. Light, festive tunes with traditional and modern fusion to keep the energy high throughout this colorful pre-wedding ritual.</p>
@@ -760,7 +831,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🎸</span>
+                            <span class="service-icon"><i class="fas fa-guitar"></i></span>
                         </div>
                         <h3 class="service-title">Banjo</h3>
                         <p class="service-description">Traditional and contemporary banjo music for authentic Indian wedding celebrations. Live banjo performances integrated with DJ sets for a unique cultural experience that adds traditional charm to your special day.</p>
@@ -787,7 +858,7 @@
                 <div class="services-grid">
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🐘</span>
+                            <span class="service-icon"><i class="fas fa-om"></i></span>
                         </div>
                         <h3 class="service-title">Ganesh/Durga Visarjan Mirvanuk</h3>
                         <p class="service-description">Mobile sound setups for religious processions and immersion ceremonies. Professional dhol fusion with devotional beats, procession music, and crowd management. Complete audio solution for Ganesh and Durga Visarjan celebrations.</p>
@@ -805,7 +876,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🎨</span>
+                            <span class="service-icon"><i class="fas fa-palette"></i></span>
                         </div>
                         <h3 class="service-title">Holi Celebration</h3>
                         <p class="service-description">Colorful, high-energy music mixes with foam party vibes. Bollywood hits, EDM tracks, and festive beats perfect for the festival of colors. Premium sound system designed to handle outdoor celebrations with dynamic lighting effects.</p>
@@ -823,7 +894,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🕉️</span>
+                            <span class="service-icon"><i class="fas fa-praying-hands"></i></span>
                         </div>
                         <h3 class="service-title">Mahashivratri Celebration</h3>
                         <p class="service-description">Devotional-EDM fusion for night-long celebrations. Traditional chants blended with modern beats, creating a spiritual yet energetic atmosphere. Professional sound setup for temple events and community gatherings.</p>
@@ -850,7 +921,7 @@
                 <div class="services-grid">
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">📢</span>
+                            <span class="service-icon"><i class="fas fa-bullhorn"></i></span>
                         </div>
                         <h3 class="service-title">Political Rallies</h3>
                         <p class="service-description">Professional sound systems for political events, rallies, and public gatherings. High-powered speakers, clear audio distribution, and reliable equipment for large crowds. Expert setup ensuring maximum reach and clarity for speeches and announcements.</p>
@@ -886,7 +957,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">🔊</span>
+                            <span class="service-icon"><i class="fas fa-volume-up"></i></span>
                         </div>
                         <h3 class="service-title">Speaker Cabinet Making</h3>
                         <p class="service-description">Custom speaker cabinet design and manufacturing. Professional-grade enclosures tailored to your specifications for optimal sound quality. Expert craftsmanship using premium materials for durability and superior audio performance.</p>
@@ -904,7 +975,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">💡</span>
+                            <span class="service-icon"><i class="fas fa-lightbulb"></i></span>
                         </div>
                         <h3 class="service-title">Light Show</h3>
                         <p class="service-description">Dynamic lighting setups with LED panels, moving head lights, spotlights, and laser effects. Music-synchronized visuals creating stunning atmospheres. Professional lighting design for weddings, parties, and events with programmable sequences and color coordination.</p>
@@ -922,7 +993,7 @@
                     
                     <div class="service-card">
                         <div class="service-icon-wrapper">
-                            <span class="service-icon">☁️</span>
+                            <span class="service-icon"><i class="fas fa-cloud"></i></span>
                         </div>
                         <h3 class="service-title">Smoke, Bubble & Fog Effects</h3>
                         <p class="service-description">Premium atmospheric effects for dance floors and events. Professional fog machines, bubble machines, and smoke effects synchronized with music. Create magical, immersive environments that enhance the visual experience and elevate your celebration to the next level.</p>
@@ -948,7 +1019,7 @@
        target="_blank" 
        rel="noopener noreferrer"
        aria-label="Chat with us on WhatsApp">
-        💬
+        <i class="fab fa-whatsapp"></i>
     </a>
 
     <!-- ===== Footer ===== -->
@@ -985,9 +1056,11 @@
             const currentScroll = window.pageYOffset;
             
             if (currentScroll > 100) {
-                header.style.boxShadow = '0 4px 20px rgba(212, 175, 55, 0.2)';
+                header.classList.add('scrolled');
+                header.style.boxShadow = '0 4px 40px rgba(232, 180, 184, 0.15)';
             } else {
-                header.style.boxShadow = '0 4px 20px rgba(212, 175, 55, 0.1)';
+                header.classList.remove('scrolled');
+                header.style.boxShadow = '0 4px 30px rgba(232, 180, 184, 0.1)';
             }
             
             lastScroll = currentScroll;
